@@ -1,0 +1,144 @@
+media:
+  input: media
+  output: /media
+  rename: safe
+  categories: [image]
+
+content:
+  - name: profile
+    label: Profile and contact
+    type: file
+    path: data/profile.json
+    format: json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: degrees, label: Degrees, type: string }
+      - { name: position, label: Position line, type: string }
+      - { name: introduction, label: Introduction, type: text }
+      - { name: qualifications, label: Qualifications line, type: text }
+      - { name: photo, label: Main photo, type: image }
+      - { name: phd_scholars, label: Ph.D. scholars under guidance, type: number }
+      - { name: email, label: Email, type: string }
+      - { name: google_scholar, label: Google Scholar link, type: string }
+      - { name: address, label: Address, type: text }
+      - { name: ring_text, label: Words in the turning ring around the photo, type: string }
+      - { name: teaching, label: Teaching areas, type: string, list: true }
+      - { name: research_areas, label: Research areas, type: string, list: true }
+
+  - name: gallery
+    label: Gallery photos
+    type: file
+    path: data/gallery.json
+    format: json
+    list: true
+    fields:
+      - { name: image, label: Photo, type: image }
+      - { name: caption, label: Caption, type: string }
+      - { name: when, label: When (e.g. February 2026), type: string }
+
+  - name: latest
+    label: Latest (front-page highlights)
+    type: file
+    path: data/latest.json
+    format: json
+    list: true
+    fields:
+      - { name: label, label: Kind (e.g. Journal article, Award), type: string }
+      - { name: year, label: Year, type: string }
+      - { name: title, label: Title, type: string }
+      - { name: details, label: Details, type: text }
+      - { name: link, label: Link (optional), type: string }
+
+  - name: publications
+    label: Publications
+    type: file
+    path: data/publications.json
+    format: json
+    list: true
+    fields:
+      - name: type
+        label: Type
+        type: select
+        options:
+          values: [Journal article, Book, Book chapter, Proceedings]
+      - { name: year, label: Year, type: string }
+      - { name: title, label: Title, type: string }
+      - { name: details, label: Journal / book, volume and pages, type: text }
+      - { name: link, label: Link (optional), type: string }
+
+  - name: conferences
+    label: Conference papers
+    type: file
+    path: data/conferences.json
+    format: json
+    list: true
+    fields:
+      - name: level
+        label: Level
+        type: select
+        options:
+          values: [International, National / State]
+      - { name: year, label: Year, type: string }
+      - { name: title, label: Title, type: string }
+      - { name: details, label: Conference and organiser, type: text }
+      - { name: link, label: Link (optional), type: string }
+
+  - name: lectures
+    label: Invited lectures
+    type: file
+    path: data/lectures.json
+    format: json
+    list: true
+    fields:
+      - { name: year, label: Year, type: string }
+      - { name: title, label: Title, type: string }
+      - { name: details, label: Details, type: text }
+      - { name: link, label: Link (optional), type: string }
+
+  - name: research
+    label: Research and supervision
+    type: file
+    path: data/research.json
+    format: json
+    list: true
+    fields:
+      - { name: year, label: Year, type: string }
+      - { name: title, label: Title, type: string }
+      - { name: details, label: Details, type: text }
+      - { name: link, label: Link (optional), type: string }
+
+  - name: administration
+    label: Administration
+    type: file
+    path: data/administration.json
+    format: json
+    list: true
+    fields:
+      - { name: year, label: Year, type: string }
+      - { name: title, label: Title, type: string }
+      - { name: details, label: Details, type: text }
+      - { name: link, label: Link (optional), type: string }
+
+  - name: training
+    label: Professional development
+    type: file
+    path: data/training.json
+    format: json
+    list: true
+    fields:
+      - { name: year, label: Year, type: string }
+      - { name: title, label: Title, type: string }
+      - { name: details, label: Details, type: text }
+      - { name: link, label: Link (optional), type: string }
+
+  - name: events
+    label: Events co-ordinated
+    type: file
+    path: data/events.json
+    format: json
+    list: true
+    fields:
+      - { name: year, label: Year, type: string }
+      - { name: title, label: Title, type: string }
+      - { name: details, label: Details, type: text }
+      - { name: link, label: Link (optional), type: string }
